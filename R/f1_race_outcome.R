@@ -76,10 +76,10 @@ print(summary(f1[, c("grid_corr", "posicao", "classificado", "vitoria", "podio")
 
 guardar_grafico("01_distribuicoes.png", function(){
   par(mfrow=c(2, 2))
-  hist(f1$grid_corr, breaks=seq(0, 26, 2), main="Posição na grelha", xlab="Grelha", ylab="Frequência", col="lightblue")
-  hist(f1$posicao, breaks=seq(0, 26, 2), main="Posição final", xlab="Posição", ylab="Frequência", col="lightgreen")
-  hist(f1$laps, main="Voltas completadas", xlab="Voltas", ylab="Frequência", col="lightyellow")
-  barplot(table(f1$ano), main="Resultados por época", xlab="Ano", ylab="Número de pilotos", col="lightgray", las=2, cex.names=0.7)
+  hist(f1$grid_corr, breaks=seq(0, 26, 2), main="Grid position", xlab="Grid position", ylab="Frequency", col="lightblue")
+  hist(f1$posicao, breaks=seq(0, 26, 2), main="Finishing position", xlab="Finishing position", ylab="Frequency", col="lightgreen")
+  hist(f1$laps, main="Laps completed", xlab="Laps", ylab="Frequency", col="lightyellow")
+  barplot(table(f1$ano), main="Results by season", xlab="Season", ylab="Number of results", col="lightgray", las=2, cex.names=0.7)
   par(mfrow=c(1, 1))
 })
 
@@ -98,11 +98,11 @@ print(tabela_grid, row.names=FALSE)
 guardar_grafico("02_valor_da_grelha.png", function(){
   par(mfrow=c(1, 2))
   barplot(rbind(vitorias_grid, podios_grid), beside=TRUE, names.arg=tabela_grid$grelha,
-          col=c("gold", "steelblue"), main="Vitórias e pódios por posição na grelha",
-          xlab="Posição na grelha", ylab="% das partidas")
-  legend("topright", legend=c("Vitória", "Pódio"), fill=c("gold", "steelblue"), bty="n")
+          col=c("gold", "steelblue"), main="Wins and podiums by grid position",
+          xlab="Grid position", ylab="% of starts")
+  legend("topright", legend=c("Win", "Podium"), fill=c("gold", "steelblue"), bty="n")
   plot(1:10, posicao_grid, type="b", pch=19, col="firebrick", xaxt="n",
-       main="Posição final média (só classificados)", xlab="Posição na grelha", ylab="Posição final média")
+       main="Average finish (classified only)", xlab="Grid position", ylab="Average finishing position")
   axis(1, at=1:10, labels=tabela_grid$grelha)
   abline(0, 1, lty=2, col="gray")
   par(mfrow=c(1, 1))
@@ -118,7 +118,7 @@ cat(paste("Variação média por ano (pontos percentuais):", round(coef(tendenci
 
 guardar_grafico("03_abandonos_por_epoca.png", function(){
   plot(anos, abandono_ano, type="b", pch=19, col="steelblue",
-       main="Pilotos não classificados por época", xlab="Ano", ylab="% de pilotos não classificados")
+       main="Unclassified drivers by season", xlab="Season", ylab="% of drivers not classified")
   abline(tendencia, col="firebrick", lty=2)
 }, altura=900)
 
@@ -177,7 +177,7 @@ cat(paste("R2 de teste, só com a grelha:", round(r2(modelo_base), 3)),
 
 guardar_grafico("04_real_vs_previsto.png", function(){
   plot(teste_c$posicao, previsto_lm, pch=20, col=adjustcolor("steelblue", alpha.f=0.3),
-       main="Posição real vs posição prevista (teste)", xlab="Posição real", ylab="Posição prevista")
+       main="Actual vs predicted position (test set)", xlab="Actual position", ylab="Predicted position")
   abline(0, 1, col="firebrick", lwd=2)
 })
 
@@ -188,7 +188,7 @@ print(arvore)
 print(arvore$variable.importance)
 
 guardar_grafico("05_arvore_podio.png", function(){
-  plot(arvore, uniform=TRUE, margin=0.1, main="Árvore de decisão: pódio (1 = sim)")
+  plot(arvore, uniform=TRUE, margin=0.1, main="Decision tree: podium (1 = yes)")
   text(arvore, use.n=TRUE, cex=0.7)
 })
 
@@ -199,8 +199,8 @@ cat(paste("AUC:", round(auc(curva_roc), 3)),
     sep="\n")
 
 guardar_grafico("06_curva_roc.png", function(){
-  plot(curva_roc, legacy.axes=TRUE, col="steelblue", lwd=2, main="Curva ROC: pódio (teste)",
-       xlab="1 - Especificidade", ylab="Sensibilidade")
+  plot(curva_roc, legacy.axes=TRUE, col="steelblue", lwd=2, main="ROC curve: podium (test set)",
+       xlab="1 - Specificity", ylab="Sensitivity")
   legend("bottomright", legend=paste("AUC =", round(auc(curva_roc), 3)), bty="n")
 }, largura=1100, altura=1100)
 

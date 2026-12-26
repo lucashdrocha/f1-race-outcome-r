@@ -6,7 +6,7 @@ Short answer: **a lot.** Pole position wins 50.5% of races and reaches the podiu
 🇵🇹 [Versão em português](#-versão-em-português)
 
 ![Wins and podiums by grid position, and average finishing position](images/02_valor_da_grelha.png)
-*Left: share of starts ending in a win (yellow) or podium (blue), by grid position. Right: average finishing position of classified drivers. Chart labels are in Portuguese.*
+*Left: share of starts ending in a win (yellow) or podium (blue), by grid position. Right: average finishing position of classified drivers.*
 
 ## Key findings
 
